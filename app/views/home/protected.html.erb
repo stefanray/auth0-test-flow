@@ -1,0 +1,49 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h1 class="card-title">Protected Page</h1>
+
+        <% if logged_in? %>
+          <div class="alert alert-success">
+            <h4>Access Granted!</h4>
+            <p class="mb-0">You have successfully accessed this protected page.</p>
+          </div>
+
+          <p>This page demonstrates a protected route that requires authentication.</p>
+          <p>In a real application, you would add <code>before_action :require_login</code> to your controller to enforce this.</p>
+
+          <div class="card bg-light mt-4">
+            <div class="card-header">
+              <h5 class="mb-0">Session Info</h5>
+            </div>
+            <div class="card-body">
+              <dl class="row mb-0">
+                <dt class="col-sm-4">User ID</dt>
+                <dd class="col-sm-8"><code><%= current_user.id %></code></dd>
+
+                <dt class="col-sm-4">Session User ID</dt>
+                <dd class="col-sm-8"><code><%= session[:user_id] %></code></dd>
+
+                <dt class="col-sm-4">Created At</dt>
+                <dd class="col-sm-8"><%= current_user.created_at.strftime('%Y-%m-%d %H:%M:%S') %></dd>
+              </dl>
+            </div>
+          </div>
+        <% else %>
+          <div class="alert alert-warning">
+            <h4>Access Denied</h4>
+            <p class="mb-0">You need to be logged in to view the protected content.</p>
+          </div>
+
+          <div class="mt-4">
+            <%= button_to "Login with Auth0", "/auth/auth0", method: :post, class: "btn btn-primary", data: { turbo: false } %>
+          </div>
+        <% end %>
+
+        <hr>
+        <%= link_to "Back to Home", root_path, class: "btn btn-outline-secondary" %>
+      </div>
+    </div>
+  </div>
+</div>

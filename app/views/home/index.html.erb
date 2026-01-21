@@ -1,0 +1,69 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body text-center">
+        <h1 class="card-title">Auth0 Test Flow</h1>
+        <p class="card-text text-muted">A simple Rails app demonstrating Auth0 SSO integration.</p>
+
+        <hr>
+
+        <% if logged_in? %>
+          <div class="alert alert-success">
+            <h4>You are logged in!</h4>
+            <p class="mb-0">Welcome, <strong><%= current_user.name || current_user.email %></strong></p>
+          </div>
+
+          <div class="card bg-light mt-4">
+            <div class="card-header">
+              <h5 class="mb-0">User Details</h5>
+            </div>
+            <div class="card-body text-start">
+              <dl class="row mb-0">
+                <dt class="col-sm-4">Provider</dt>
+                <dd class="col-sm-8"><code><%= current_user.provider %></code></dd>
+
+                <dt class="col-sm-4">UID</dt>
+                <dd class="col-sm-8"><code><%= current_user.uid %></code></dd>
+
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8"><%= current_user.email %></dd>
+
+                <dt class="col-sm-4">Name</dt>
+                <dd class="col-sm-8"><%= current_user.name || '-' %></dd>
+
+                <dt class="col-sm-4">Image</dt>
+                <dd class="col-sm-8">
+                  <% if current_user.image.present? %>
+                    <%= image_tag current_user.image, class: "rounded", width: 64 %>
+                  <% else %>
+                    -
+                  <% end %>
+                </dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <%= link_to "Visit Protected Page", protected_path, class: "btn btn-primary me-2" %>
+            <%= link_to "Logout", logout_path, class: "btn btn-outline-secondary" %>
+          </div>
+        <% else %>
+          <div class="alert alert-info">
+            <h4>You are not logged in</h4>
+            <p class="mb-0">Click the button below to sign in with Auth0.</p>
+          </div>
+
+          <div class="mt-4">
+            <%= button_to "Login with Auth0", "/auth/auth0", method: :post, class: "btn btn-primary btn-lg", data: { turbo: false } %>
+          </div>
+
+          <div class="mt-4">
+            <small class="text-muted">
+              This will redirect you to Auth0's Universal Login page.
+            </small>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
